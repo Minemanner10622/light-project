@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Light 3.0.0</title>
+  <meta name="description" content="Light 3.0.0 — a browser made of light. Instant searches, fast speed, built for every device." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ BOOT LOADER ============ -->
+  <div id="loader">
+    <div class="loader-core">
+      <div class="orb">
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+        <div class="ring r3"></div>
+        <div class="orb-glow"></div>
+      </div>
+      <div class="loader-title">LIGHT<span>3.0.0</span></div>
+      <div class="loader-bar"><div id="loaderFill"></div></div>
+      <div id="loaderText" class="mono">Igniting photons…</div>
+    </div>
+  </div>
+
+  <!-- ============ BACKGROUND ============ -->
+  <div class="bg">
+    <div class="beam b1"></div>
+    <div class="beam b2"></div>
+    <div class="grid"></div>
+    <div class="noise"></div>
+  </div>
+
+  <!-- ============ TOP TAB BAR ============ -->
+  <header class="topbar glass">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <span>Light</span><small>3.0.0</small>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="home">
+        <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Light</span>
+      </button>
+      <button class="tab" data-tab="browser" id="browserTab">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
+        <span>Browser</span>
+        <i class="lock" id="browserLock">
+          <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </i>
+      </button>
+      <button class="tab" data-tab="features">
+        <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+        <span>Features</span>
+      </button>
+      <button class="tab" data-tab="developers">
+        <svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg>
+        <span>Developers</span>
+      </button>
+      <button class="tab" data-tab="source">
+        <svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+        <span>Source Code</span>
+      </button>
+      <button class="tab" data-tab="discord">
+        <svg viewBox="0 0 24 24" class="discord-svg"><path fill="currentColor" stroke="none" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>
+        <span>Discord</span>
+      </button>
+      <div class="tab-indicator" id="tabIndicator"></div>
+    </nav>
+    <div class="status mono"><span class="pulse"></span><span id="statusText">Not installed</span></div>
+  </header>
+
+  <main>
+    <!-- ============ HOME ============ -->
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="eyebrow mono">INTRODUCING · VERSION 3.0.0</div>
+        <h1 class="hero-title">Light<span class="dot">.</span></h1>
+        <p class="hero-sub">Not your ordinary browser. A browser shaped from glass, speed and light — engineered to feel effortless on any device.</p>
+
+        <div class="install-wrap">
+          <button class="install-btn" id="installBtn">
+            <span class="shine"></span>
+            <svg viewBox="0 0 24 24"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+            <span id="installLabel">Install Light</span>
+          </button>
+
+          <div class="progress-card glass hidden" id="progressCard">
+            <div class="progress-head mono">
+              <span id="progressText">Fetching GitHub....</span>
+              <span id="progressPct">0%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="progress-log mono" id="progressLog"></div>
+          </div>
+        </div>
+
+        <div class="hero-device">
+          <div class="device glass tilt" id="heroDevice">
+            <div class="device-bar">
+              <i></i><i></i><i></i>
+              <div class="device-url mono">light://home</div>
+            </div>
+            <div class="device-body">
+              <div class="device-orb"></div>
+              <div class="device-lines"><b></b><b></b><b></b></div>
+            </div>
+          </div>
+          <div class="reflection"></div>
+        </div>
+
+        <div class="stats">
+          <div class="stat glass"><b data-count="0.2">0</b><span>sec cold start</span></div>
+          <div class="stat glass"><b data-count="64">0</b><span>MB idle memory</span></div>
+          <div class="stat glass"><b data-count="100">0</b><span>% Google powered</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BROWSER ============ -->
+    <section class="page" id="page-browser">
+      <div class="locked-screen glass" id="lockedScreen">
+        <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <h2>Light isn't installed yet</h2>
+        <p>Head to the Light tab and press <b>Install Light</b> to unlock the browser.</p>
+        <button class="ghost-btn" data-goto="home">Go to Light</button>
+      </div>
+
+      <div class="browser-shell glass hidden" id="browserShell">
+        <div class="chrome">
+          <div class="traffic"><i></i><i></i><i></i></div>
+          <div class="nav-btns">
+            <button id="backBtn" title="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button id="fwdBtn" title="Forward"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+            <button id="reloadBtn" title="Reload"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
+            <button id="homeBtn" title="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button>
+          </div>
+          <form class="omnibox" id="omnibox">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input id="omniInput" type="text" placeholder="Search Google with Light…" autocomplete="off" />
+            <button type="submit" class="go mono">GO</button>
+          </form>
+          <button class="kill-btn" id="killBtn" title="Kill Light">
+            <svg viewBox="0 0 24 24"><path d="M12 2v10M5.6 6.6a8 8 0 1 0 12.8 0"/></svg>
+            <span>Kill Light</span>
+          </button>
+        </div>
+        <div class="viewport">
+          <div class="frame-loader" id="frameLoader"><div class="mini-orb"></div></div>
+          <iframe id="lightFrame" title="Light Browser" src="about:blank" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <!-- killed overlay -->
+        <div class="killed hidden" id="killedScreen">
+          <div class="killed-inner">
+            <div class="dead-orb"></div>
+            <h2>Light has been shut down</h2>
+            <p class="mono">PROCESS TERMINATED · Reboot or refresh to restart</p>
+            <button class="install-btn small" id="rebootBtn"><span class="shine"></span>
+              <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>
+              <span>Reboot Light</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="page" id="page-features">
+      <div class="section-head">
+        <div class="eyebrow mono">FEATURES</div>
+        <h2>Engineered to feel <em>weightless</em>.</h2>
+      </div>
+      <div class="feature-grid">
+        <article class="feature glass tilt">
+          <div class="f-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
+          <h3>Instant Searches</h3><p>Type and go. Results from Google appear in a blink, straight inside Light.</p>
+        </article>
+        <article class="feature glass tilt">
+          <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+          <h3>Fast Speed</h3><p>A featherweight shell with zero bloat means pages render the moment they arrive.</p>
+        </article>
+        <article class="feature glass tilt">
+          <div class="f-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></div>
+          <h3>Built For Bad Performance Devices</h3><p>Old laptop? Cheap Chromebook? Light stays smooth where other browsers crawl.</p>
+        </article>
+        <article class="feature glass tilt">
+          <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Private by Design</h3><p>No history stored by Light. Close the tab and your session simply disappears.</p>
+        </article>
+        <article class="feature glass tilt">
+          <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M12 2v10M5.6 6.6a8 8 0 1 0 12.8 0"/></svg></div>
+          <h3>Kill Switch</h3><p>One tap shuts Light down completely. Reboot or refresh whenever you're ready.</p>
+        </article>
+        <article class="feature glass tilt">
+          <div class="f-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
+          <h3>Liquid Glass UI</h3><p>Cinematic glass surfaces and cool-blue lighting that feel like a premium product.</p>
+        </article>
+        <article class="feature glass tilt">
+          <div class="f-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h3>Works Everywhere</h3><p>Desktop, tablet or phone — Light adapts its layout to every screen size.</p>
+        </article>
+        <article class="feature glass tilt">
+          <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.7 1 6.4 2.6L21 8M21 3v5h-5"/></svg></div>
+          <h3>Zero Install Footprint</h3><p>Runs entirely in your current browser. Nothing to download, nothing to update.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ DEVELOPERS ============ -->
+    <section class="page" id="page-developers">
+      <div class="section-head">
+        <div class="eyebrow mono">DEVELOPERS</div>
+        <h2>The mind behind the light.</h2>
+      </div>
+      <div class="dev-card glass tilt">
+        <div class="dev-halo"></div>
+        <div class="dev-avatar"><span>D</span></div>
+        <h1 class="dev-name">Drm</h1>
+        <div class="dev-role">OWNER</div>
+        <p class="dev-bio">Founder, designer and builder of Light 3.0.0.</p>
+        <div class="dev-tags mono"><span>Design</span><span>Engineering</span><span>Vision</span></div>
+      </div>
+    </section>
+    <!-- ============ SOURCE CODE ============ -->
+    <section class="page" id="page-source">
+      <div class="section-head">
+        <div class="eyebrow mono">SOURCE CODE</div>
+        <h2>Built in the <em>open</em>.</h2>
+      </div>
+      <div class="src-card glass tilt">
+        <div class="dev-halo"></div>
+        <div class="src-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+        </div>
+        <h3>Light Source</h3>
+        <div class="src-repo mono">
+          <svg viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M4 16a4 4 0 0 1 4-4h12"/></svg>
+          drmco / light-browser
+        </div>
+        <p>Every line of Light 3.0.0 lives on GitHub. Explore the code, follow updates, or star the repo.</p>
+        <a class="install-btn" href="https://github.com/drmco/light-browser" target="_blank" rel="noopener noreferrer">
+          <span class="shine"></span>
+          <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+          <span>View Source on GitHub</span>
+        </a>
+        <div class="src-meta mono"><span>Opens in a new tab</span><span>·</span><span>github.com</span></div>
+      </div>
+    </section>
+    <!-- ============ DISCORD ============ -->
+    <section class="page" id="page-discord">
+      <div class="discord-card glass tilt">
+        <div class="discord-halo"></div>
+        <div class="discord-icon"><svg viewBox="0 0 24 24" class="discord-svg"><path fill="currentColor" stroke="none" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></div>
+        <h2 class="discord-title">Join Our Discord Server?</h2>
+        <p class="discord-sub">Hang out with the Light community, get updates first and talk directly with the team.</p>
+        <a class="install-btn discord-btn" href="https://discord.gg/PD7ZkJsB9" target="_blank" rel="noopener noreferrer">
+          <span class="shine"></span>
+          <svg viewBox="0 0 24 24" class="discord-svg"><path fill="currentColor" stroke="none" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>
+          <span>Join</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mono">© <span id="year"></span> Light 3.0.0 · Powered by Google</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

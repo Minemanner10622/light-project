@@ -1,0 +1,12 @@
+{
+  "name": "light-3",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Light 3.0.0 browser site",
+  "scripts": {
+    "start": "serve . -l ${PORT:-3000}"
+  },
+  "dependencies": {
+    "serve": "^14.2.4"
+  }
+}
